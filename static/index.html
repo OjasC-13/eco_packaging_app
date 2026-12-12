@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahyadri EcoPacks — Maharashtra B2B Packaging &amp; AI Custom Bag Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <div>
+          <strong id="brandName">Sahyadri EcoPacks</strong>
+          <span class="brand-sub">Maharashtra Plastic-Ban Compliant B2B Supply</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="aiModeBadge" class="pill pill-demo">Checking AI mode...</span>
+        <button id="openAdminBtn" class="btn btn-outline btn-sm" type="button">Founder Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow reveal-up">Low MOQ: 500 Pieces • GST Billing • Delivery Across Maharashtra</span>
+        <h1 class="hero-title">
+          <span class="reveal-word">Custom</span>
+          <span class="reveal-word">Eco-Friendly</span>
+          <span class="reveal-word shimmer-text">3D Paper Bags</span>
+          <span class="reveal-word">&amp; Food Boxes—Quoted</span>
+          <span class="reveal-word">in 30 Seconds.</span>
+        </h1>
+        <p class="hero-copy reveal-up">
+          Built for Maharashtra bakeries, kirana stores, restaurants, medical shops, and mithai marts.
+          Inspect your packaging in <strong>interactive 3D</strong>, generate Marathi/English taglines with AI, and lock wholesale pricing instantly.
+        </p>
+        <div class="trust-row reveal-up">
+          <span>✓ 3D Live Preview</span>
+          <span>✓ 100% Plastic-Free</span>
+          <span>✓ Custom Marathi/English Print</span>
+          <span>✓ Bulk Discounts up to 16%</span>
+        </div>
+      </div>
+      <div class="hero-card tilt-card" data-tilt>
+        <div class="card-glare" aria-hidden="true"></div>
+        <div class="stat-label">Why Local Shops Switch</div>
+        <ul class="hero-list">
+          <li><strong>No municipal fines:</strong> Strictly follows Maharashtra Plastic &amp; Thermocol Notification.</li>
+          <li><strong>Low starting MOQ:</strong> Order just <strong>500 pcs</strong> instead of 10,000 factory minimums.</li>
+          <li><strong>Interactive 3D Studio:</strong> Rotate your branded bag 360° before paying 50% UPI advance.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main class="container workspace-grid">
+    <!-- LEFT COLUMN: CONFIGURATOR + AI ADVISOR -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>1. Design Your Packaging &amp; Get AI Copy</h2>
+        <p>Customize bag type, GSM, size, and print colors—preview updates live.</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="shopName">Shop / Brand Name</label>
+          <input id="shopName" type="text" placeholder="e.g., Pune Bakehouse" value="Pune Bakehouse" maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="businessType">Business Category</label>
+          <select id="businessType">
+            <option value="bakery">Bakery &amp; Café</option>
+            <option value="kirana">Kirana &amp; Supermarket</option>
+            <option value="pharmacy">Medical &amp; Pharmacy</option>
+            <option value="restaurant">Restaurant &amp; Cloud Kitchen</option>
+            <option value="mithai">Sweet Mart / Mithai</option>
+            <option value="boutique">Clothing &amp; Gift Boutique</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cityInput">City / District (Maharashtra)</label>
+          <input id="cityInput" type="text" placeholder="e.g., Pune, Thane, Nashik, Nagpur" value="Pune" maxlength="60" />
+        </div>
+        <div class="field">
+          <label for="productSelect">Packaging Product</label>
+          <select id="productSelect"></select>
+        </div>
+        <div class="field">
+          <label for="sizeSelect">Size / Capacity</label>
+          <select id="sizeSelect"></select>
+        </div>
+        <div class="field">
+          <label for="quantityInput">Order Quantity (Min 500 pcs)</label>
+          <input id="quantityInput" type="number" min="500" max="100000" step="250" value="1000" />
+        </div>
+      </div>
+
+      <div class="qty-pills" aria-label="Quick quantity presets">
+        <button type="button" class="qty-btn" data-qty="500">500</button>
+        <button type="button" class="qty-btn active" data-qty="1000">1,000 (4% off)</button>
+        <button type="button" class="qty-btn" data-qty="2500">2,500 (8% off)</button>
+        <button type="button" class="qty-btn" data-qty="5000">5,000 (12% off)</button>
+        <button type="button" class="qty-btn" data-qty="10000">10,000 (16% off)</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="print-controls">
+        <label class="toggle-row">
+          <input id="customPrintToggle" type="checkbox" checked />
+          <span><strong>Add Custom Logo &amp; Tagline Printing</strong> (Best for repeat customer recall)</span>
+        </label>
+
+        <div id="printOptionsGroup" class="form-grid mt-12">
+          <div class="field">
+            <label for="printColors">Print Ink Colors</label>
+            <select id="printColors">
+              <option value="1">1-Color Print (Most Economical)</option>
+              <option value="2">2-Color Print (Premium Branding)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kraftColor">Paper / Material Shade</label>
+            <select id="kraftColor">
+              <option value="Natural Brown" data-hex="#c99d6b">Natural Brown Kraft</option>
+              <option value="Bleached White" data-hex="#f5f3ee">Crisp Bleached White</option>
+              <option value="Charcoal Kraft" data-hex="#2f312e">Charcoal Black Kraft</option>
+            </select>
+          </div>
+          <div class="field full-span">
+            <label>Ink Color Preview</label>
+            <div class="swatches" id="inkSwatches">
+              <button type="button" class="swatch active" data-color="#14532d" style="background:#14532d" title="Forest Green"></button>
+              <button type="button" class="swatch" data-color="#9a3412" style="background:#9a3412" title="Terracotta"></button>
+              <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a" title="Royal Blue"></button>
+              <button type="button" class="swatch" data-color="#1c1917" style="background:#1c1917" title="Jet Black"></button>
+              <button type="button" class="swatch" data-color="#854d0e" style="background:#854d0e" title="Warm Gold"></button>
+            </div>
+          </div>
+          <div class="field full-span">
+            <label for="taglineInput">Tagline / Phone Printed on Bag</label>
+            <input id="taglineInput" type="text" value="100% Plastic-Free • Fresh Everyday" maxlength="140" />
+          </div>
+        </div>
+      </div>
+
+      <!-- AI PACKAGING ADVISOR -->
+      <div class="ai-box">
+        <div class="ai-box-top">
+          <div>
+            <h3>✨ AI Packaging &amp; Marathi Tagline Advisor</h3>
+            <p class="muted-sm">Get tailored GSM, Maharashtra Plastic-Ban compliance notes &amp; print slogans.</p>
+          </div>
+          <button id="aiGenerateBtn" type="button" class="btn btn-accent">Generate AI Concept</button>
+        </div>
+        <div id="aiResult" class="ai-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: LIVE 3D MOCKUP + QUOTE + CHECKOUT -->
+    <aside class="sidebar-stack">
+      <section class="panel preview-panel">
+        <div class="panel-header-inline">
+          <div>
+            <h2>Live 3D Packaging Studio</h2>
+            <span class="muted-sm">Drag to rotate 360° • Scroll to zoom</span>
+          </div>
+          <span id="gsmBadge" class="badge-gsm">120 GSM</span>
+        </div>
+        <div class="stage-shell">
+          <div class="stage-hud">
+            <span class="hud-pill" id="engineBadge">WebGL 3D</span>
+            <div class="hud-actions">
+              <button type="button" id="toggleSpinBtn" class="hud-btn active" title="Toggle Auto-Turntable">⟳ Turntable</button>
+              <button type="button" id="spin360Btn" class="hud-btn" title="Showcase 360 Spin">✦ 360° Spin</button>
+              <button type="button" id="toggleLidBtn" class="hud-btn hidden" title="Open or Close Box Lid">📦 Open Lid</button>
+            </div>
+          </div>
+          <div class="mockup-stage" id="mockupStage">
+            <!-- WebGL 3D Canvas or CSS-3D SVG Fallback rendered here -->
+          </div>
+        </div>
+        <p id="productDesc" class="muted-sm mt-8"></p>
+      </section>
+
+      <section class="panel quote-panel">
+        <h2>2. Instant B2B Quote</h2>
+        <div class="quote-rows">
+          <div class="q-row">
+            <span>Unit Price (<span id="qQtyLabel">1,000</span> pcs)</span>
+            <strong id="qUnitPrice">₹0.00 / pc</strong>
+          </div>
+          <div class="q-row">
+            <span>Bulk Discount Applied</span>
+            <strong id="qDiscount" class="text-green">0%</strong>
+          </div>
+          <div class="q-row">
+            <span>Subtotal</span>
+            <strong id="qSubtotal">₹0.00</strong>
+          </div>
+          <div class="q-row">
+            <span>GST (<span id="qGstPct">18</span>%)</span>
+            <strong id="qGst">₹0.00</strong>
+          </div>
+          <div class="q-row q-total">
+            <span>Total Payable (incl. GST)</span>
+            <strong id="qTotal">₹0.00</strong>
+          </div>
+          <div class="q-advance">
+            <span>50% Advance to Start Production</span>
+            <strong id="qAdvance">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>3. Lock Quote &amp; Book Order</h3>
+        <form id="orderForm" class="order-form">
+          <div class="field">
+            <label for="customerName">Your Full Name</label>
+            <input id="customerName" type="text" required placeholder="e.g., Rohan Patil" />
+          </div>
+          <div class="field">
+            <label for="customerPhone">WhatsApp / Mobile Number</label>
+            <input id="customerPhone" type="tel" required placeholder="10-digit mobile number" />
+          </div>
+          <div class="field">
+            <label for="orderNotes">Delivery / Print Notes (Optional)</label>
+            <textarea id="orderNotes" rows="2" placeholder="e.g., Need delivery before Friday, print logo in center"></textarea>
+          </div>
+          <button id="submitOrderBtn" type="submit" class="btn btn-primary btn-full">
+            Confirm Quote &amp; Get WhatsApp / UPI Link
+          </button>
+        </form>
+
+        <div id="orderSuccess" class="order-success hidden"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- FOUNDER DASHBOARD MODAL -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="adminModalTitle">Founder Order &amp; Profit Dashboard</h2>
+          <p class="muted-sm">Track B2B leads, quoted revenue, and estimated profit margins.</p>
+        </div>
+        <button id="closeAdminBtn" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+
+      <div id="adminPinBox" class="pin-box">
+        <p>Enter Founder PIN to unlock orders (default demo PIN: <code>1234</code>, change in <code>.env</code>):</p>
+        <div class="pin-row">
+          <input id="adminPinInput" type="password" placeholder="Enter PIN" value="1234" />
+          <button id="unlockAdminBtn" type="button" class="btn btn-primary">Unlock Dashboard</button>
+        </div>
+        <p id="adminError" class="error-text hidden"></p>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Total B2B Orders</span>
+            <strong id="kpiOrders">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Total Order Value</span>
+            <strong id="kpiRevenue">₹0</strong>
+          </div>
+          <div class="kpi-card kpi-profit">
+            <span>Est. Founder Net Profit</span>
+            <strong id="kpiProfit">₹0</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order Code</th>
+                <th>Shop &amp; City</th>
+                <th>Item &amp; Qty</th>
+                <th>Total (₹)</th>
+                <th>Est. Profit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Sahyadri EcoPacks</strong> • Built for Maharashtra MSME Eco-Packaging Entrepreneurs • Always verify GST &amp; MPCB norms for your specific unit.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
