@@ -46,3 +46,7 @@ A ready-to-run **Python / FastAPI + HTML/CSS/JS** web application designed to he
 2. Type their shop name on the spot, click **Generate AI Concept**, and show them **their own shop name & Marathi tagline printed on a paper bag**.
 3. Give them the exact quote for **500 or 1,000 pieces** (big factories refuse orders under 5,000–10,000 pcs, which is your advantage).
 4. Collect **50% advance via UPI**, place the bulk/printing order with your Bhiwandi/Pune/Nagpur supplier, deliver, and collect the remaining 50%.
+
+## Contributors
+
+- [Nexus-pog](https://github.com/Nexus-pog)
